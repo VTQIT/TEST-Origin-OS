@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Admin — Send Earthquake Alert</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="admin">
+<h2>Send Earthquake Alert (local)</h2>
+<form id="alertForm">
+<label>Title<br><input name="title" value="Earthquake Alert"></label>
+<label>Message<br><textarea name="message" rows="3">Strong shaking detected — take cover!</textarea></label>
+<label>Magnitude<br><input name="magnitude" value="5.6"></label>
+<label>Location<br><input name="location" value="Nearby"></label>
+<label>Priority (1-high)
+<select name="priority">
+<option value="1">1 (high)</option>
+<option value="2">2</option>
+<option value="3">3</option>
+</select>
+</label>
+<button type="submit">Send Alert</button>
+</form>
+<div id="result"></div>
+</div>
+
+
+<script>
+document.getElementById('alertForm').addEventListener('submit', async function(e){
+e.preventDefault();
+const fd = new FormData(e.target);
+const payload = Object.fromEntries(fd.entries());
+payload.priority = parseInt(payload.priority);
+
+
+const res = await fetch('api/post_alert.php', {
+method: 'POST',
+headers: {'Content-Type':'application/json'},
+body: JSON.stringify(payload)
+});
+const js = await res.json();
+document.getElementById('result').textContent = js.ok ? 'Alert posted (id='+js.alert.id+')' : ('Error: '+(js.error||'unknown'));
+});
+</script>
+</body>
+</html>

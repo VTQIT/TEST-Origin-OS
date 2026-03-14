@@ -1,0 +1,121 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smile WiFi Entertainment</title>
+    <link href="css/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+        .sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        .sidebar-closed {
+            transform: translateX(-100%);
+        }
+        .sidebar-open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-blue-600 text-white sidebar sidebar-closed z-50">
+        <div class="p-4">
+            <h2 class="text-2xl font-bold">Smile WiFi</h2>
+            <button id="closeSidebar" class="mt-2 text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <nav class="mt-4">
+            <a href="index.html" class="block py-2 px-4 hover:bg-blue-700">Home</a>
+            <a href="pages/root/smileflix/index.php" class="block py-2 px-4 hover:bg-blue-700">Movies</a>
+            <a href="pages/root/karaoke/index.php" class="block py-2 px-4 hover:bg-blue-700">Songs</a>
+            <a href="pages/root/reeltalk/index.php" class="block py-2 px-4 hover:bg-blue-700">Short Clips</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="min-h-screen">
+        <!-- Hamburger Menu Button -->
+        <button id="openSidebar" class="fixed top-4 left-4 z-50 text-blue-600 focus:outline-none md:hidden">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+
+        <!-- Hero Section -->
+        <section id="home" class="bg-blue-600 text-white py-20 text-center">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome to Smile WiFi Entertainment</h1>
+                <p class="text-lg md:text-xl mb-6">Your local, offline hub for free movies, songs, and short clips!</p>
+                <p class="text-md md:text-lg mb-8">Connect to our WiFi and enjoy endless entertainment tailored for our community.</p>
+                <a href="#content" class="bg-white text-blue-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-200">Explore Now</a>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section id="content" class="py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">What's Available?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                        <h3 class="text-xl font-semibold mb-4">Movies</h3>
+                        <p>Enjoy a wide selection of movies, from classics to new releases, all available offline on our local server.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                        <h3 class="text-xl font-semibold mb-4">Songs</h3>
+                        <p>Stream your favorite songs and discover new hits, perfect for any mood, right from our community WiFi.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                        <h3 class="text-xl font-semibold mb-4">Short Clips</h3>
+                        <p>Watch fun and trending short videos, like TikTok, curated for our local community, no internet required.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="bg-gray-800 text-white py-16 text-center">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-4">Join the Fun!</h2>
+                <p class="text-lg mb-6">Connect to Smile WiFi and start enjoying free entertainment today.</p>
+                <a href="index.html" class="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700">Get Started</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const openSidebar = document.getElementById('openSidebar');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const sidebar = document.getElementById('sidebar');
+
+        openSidebar.addEventListener('click', () => {
+            sidebar.classList.remove('sidebar-closed');
+            sidebar.classList.add('sidebar-open');
+        });
+
+        closeSidebar.addEventListener('click', () => {
+            sidebar.classList.remove('sidebar-open');
+            sidebar.classList.add('sidebar-closed');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Close sidebar on link click (mobile)
+                sidebar.classList.remove('sidebar-open');
+                sidebar.classList.add('sidebar-closed');
+            });
+        });
+    </script>
+</body>
+</html>
